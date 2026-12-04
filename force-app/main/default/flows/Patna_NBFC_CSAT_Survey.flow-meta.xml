@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <choices>
+        <name>Choice_1</name>
+        <choiceText>1 - Very Dissatisfied</choiceText>
+        <dataType>Number</dataType>
+        <value><numberValue>1.0</numberValue></value>
+    </choices>
+    <choices>
+        <name>Choice_2</name>
+        <choiceText>2 - Dissatisfied</choiceText>
+        <dataType>Number</dataType>
+        <value><numberValue>2.0</numberValue></value>
+    </choices>
+    <choices>
+        <name>Choice_3</name>
+        <choiceText>3 - Neutral</choiceText>
+        <dataType>Number</dataType>
+        <value><numberValue>3.0</numberValue></value>
+    </choices>
+    <choices>
+        <name>Choice_4</name>
+        <choiceText>4 - Satisfied</choiceText>
+        <dataType>Number</dataType>
+        <value><numberValue>4.0</numberValue></value>
+    </choices>
+    <choices>
+        <name>Choice_5</name>
+        <choiceText>5 - Very Satisfied</choiceText>
+        <dataType>Number</dataType>
+        <value><numberValue>5.0</numberValue></value>
+    </choices>
+    <description>Screen Flow for capturing post-closure CSAT ratings linked to Case and Support Agent.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formula_AgentId</name>
+        <dataType>String</dataType>
+        <expression>IF(BEGINS({!Get_Case.OwnerId}, "005"), {!Get_Case.OwnerId}, {!$User.Id})</expression>
+    </formulas>
+    <interviewLabel>Patna NBFC CSAT Survey {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Patna NBFC CSAT Survey</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_CSAT_Response</name>
+        <label>Create CSAT Response</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>Update_Case_CSAT_Fields</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Agent__c</field>
+            <value><elementReference>Formula_AgentId</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case__c</field>
+            <value><elementReference>recordId</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Comments__c</field>
+            <value><elementReference>Customer_Comments</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rating__c</field>
+            <value><elementReference>Overall_Satisfaction_Rating</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Resolution_Satisfactory__c</field>
+            <value><elementReference>Was_Resolution_Satisfactory</elementReference></value>
+        </inputAssignments>
+        <object>CSAT_Response__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Case</name>
+        <label>Get Case Details</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CSAT_Survey_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>recordId</elementReference></value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Case_CSAT_Fields</name>
+        <label>Update Case CSAT Summary</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Thank_You_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>recordId</elementReference></value>
+        </filters>
+        <inputAssignments>
+            <field>CSAT_Score__c</field>
+            <value><elementReference>Overall_Satisfaction_Rating</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSAT_Submitted__c</field>
+            <value><booleanValue>true</booleanValue></value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <screens>
+        <name>CSAT_Survey_Screen</name>
+        <label>Customer Satisfaction Survey</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_CSAT_Response</targetReference>
+        </connector>
+        <fields>
+            <name>Survey_Header</name>
+            <fieldText>&lt;p&gt;&lt;b&gt;Magadh FinCorp NBFC (Patna) - Post-Closure Feedback&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Case: {!Get_Case.CaseNumber} — {!Get_Case.Subject}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Overall_Satisfaction_Rating</name>
+            <choiceReferences>Choice_5</choiceReferences>
+            <choiceReferences>Choice_4</choiceReferences>
+            <choiceReferences>Choice_3</choiceReferences>
+            <choiceReferences>Choice_2</choiceReferences>
+            <choiceReferences>Choice_1</choiceReferences>
+            <dataType>Number</dataType>
+            <defaultSelectedChoiceReference>Choice_5</defaultSelectedChoiceReference>
+            <fieldText>How satisfied are you with our support?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+        </fields>
+        <fields>
+            <name>Was_Resolution_Satisfactory</name>
+            <dataType>Boolean</dataType>
+            <defaultValue><booleanValue>true</booleanValue></defaultValue>
+            <fieldText>Was your issue resolved on the first contact / to your satisfaction?</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Customer_Comments</name>
+            <fieldText>Additional Feedback / Comments</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Thank_You_Screen</name>
+        <label>Thank You</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Thank_You_Message</name>
+            <fieldText>&lt;p&gt;&lt;b&gt;Thank you for your feedback!&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Your rating has been recorded for Case {!Get_Case.CaseNumber} and linked to the handling agent.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Case</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

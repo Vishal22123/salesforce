@@ -1,0 +1,29 @@
+{
+  "orgName": "Magadh FinCorp NBFC Patna - Service Cloud",
+  "edition": "Developer",
+  "features": [
+    "ServiceCloud",
+    "Knowledge",
+    "Entitlements",
+    "LiveAgent",
+    "CustomerCommunityPlus"
+  ],
+  "settings": {
+    "caseSettings": {
+      "emailToCase": {
+        "enableEmailToCase": true
+      }
+    },
+    "knowledgeSettings": {
+      "enableKnowledge": true,
+      "enableLightningKnowledge": true
+    },
+    "entitlementSettings": {
+      "enableEntitlements": true,
+      "enableMilestoneFeedItem": true
+    },
+    "omniChannelSettings": {
+      "enableOmniChannel": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Stores post-closure Customer Satisfaction (CSAT) survey responses linked to Cases and Support Agents.</description>
+    <enableActivities>false</enableActivities>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <label>CSAT Response</label>
+    <nameField>
+        <displayFormat>CSAT-{00000}</displayFormat>
+        <label>CSAT Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>CSAT Responses</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

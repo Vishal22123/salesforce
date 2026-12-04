@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KYC_Compliance_Request</fullName>
+    <active>true</active>
+    <businessProcess>KYC_Onboarding_Support_Process</businessProcess>
+    <description>CKYC update, Aadhaar/PAN re-KYC, address proof update, and RBI compliance queries.</description>
+    <label>KYC &amp; Compliance Request</label>
+</RecordType>

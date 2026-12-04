@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan_Product_Type__c</fullName>
+    <label>Loan Product Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Gold Loan</fullName><default>false</default><label>Gold Loan</label></value>
+            <value><fullName>Personal Loan</fullName><default>false</default><label>Personal Loan</label></value>
+            <value><fullName>MSME Business Loan</fullName><default>false</default><label>MSME Business Loan</label></value>
+            <value><fullName>Two-Wheeler Loan</fullName><default>false</default><label>Two-Wheeler Loan</label></value>
+            <value><fullName>Microfinance</fullName><default>false</default><label>Microfinance</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

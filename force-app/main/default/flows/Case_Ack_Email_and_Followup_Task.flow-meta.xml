@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Acknowledgement_Email</name>
+        <label>Send Acknowledgement Email</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Check_Owner_Is_User</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Formula_RecipientEmail</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Magadh FinCorp NBFC (Patna) - Case Received: {!$Record.CaseNumber}</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Text_AckEmailBody</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Check_Email_Available</name>
+        <label>Check Customer Email Available</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Check_Owner_Is_User</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Email</defaultConnectorLabel>
+        <rules>
+            <name>Has_Customer_Email</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SuppliedEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ContactEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Acknowledgement_Email</targetReference>
+            </connector>
+            <label>Has Customer Email</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Owner_Is_User</name>
+        <label>Check Case Owner Is User</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Create_Queue_Followup_Task</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Owned By Queue</defaultConnectorLabel>
+        <rules>
+            <name>Owned_By_User</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Formula_IsOwnerUser</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_User_Followup_Task</targetReference>
+            </connector>
+            <label>Owned By User</label>
+        </rules>
+    </decisions>
+    <description>Sends immediate Case acknowledgement email on creation and creates a prioritized follow-up Task for SLA tracking.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formula_FollowupDueDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(TEXT({!$Record.Priority}) = "High", TODAY(), TODAY() + 1)</expression>
+    </formulas>
+    <formulas>
+        <name>Formula_IsOwnerUser</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!$Record.OwnerId}, "005")</expression>
+    </formulas>
+    <formulas>
+        <name>Formula_RecipientEmail</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!$Record.ContactEmail}, {!$Record.SuppliedEmail})</expression>
+    </formulas>
+    <interviewLabel>Case Ack Email and Followup Task {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case Ack Email and Followup Task</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Queue_Followup_Task</name>
+        <label>Create Queue Follow-up Task</label>
+        <locationX>314</locationX>
+        <locationY>731</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value><elementReference>Formula_FollowupDueDate</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value><stringValue>Case routed to Queue. Ensure first response before SLA milestone breach.</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value><elementReference>$Record.CreatedById</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value><elementReference>$Record.Priority</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value><stringValue>Not Started</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value><stringValue>Queue SLA Follow-up: {!$Record.CaseNumber} - {!$Record.Subject}</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value><elementReference>$Record.Id</elementReference></value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_User_Followup_Task</name>
+        <label>Create User Follow-up Task</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value><elementReference>Formula_FollowupDueDate</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value><stringValue>Automated SLA follow-up task for assigned agent.</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value><elementReference>$Record.OwnerId</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value><elementReference>$Record.Priority</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value><stringValue>Not Started</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value><stringValue>Initial Response Follow-up: {!$Record.CaseNumber}</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value><elementReference>$Record.Id</elementReference></value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Email_Available</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Text_AckEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear Customer,
+
+Thank you for contacting Magadh FinCorp NBFC Ltd. (Patna Service Desk).
+
+Your service request has been registered with the following details:
+- Case Number: {!$Record.CaseNumber}
+- Subject: {!$Record.Subject}
+- Priority: {!$Record.Priority}
+- Branch: {!$Record.Branch_Location__c}
+
+Our specialist team has been assigned your ticket and will respond within our SLA window (30 minutes for High priority; 2 hours for Standard requests).
+
+Regards,
+Magadh FinCorp Customer Support
+Boring Road Crossing, Patna - 800001</text>
+    </textTemplates>
+</Flow>

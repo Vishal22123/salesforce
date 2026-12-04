@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan_Disbursement_Query</fullName>
+    <active>true</active>
+    <businessProcess>NBFC_Loan_Support_Process</businessProcess>
+    <description>Loan sanction, disbursement status, and gold/MSME collateral queries.</description>
+    <label>Loan Disbursement Query</label>
+</RecordType>

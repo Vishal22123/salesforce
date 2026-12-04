@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_CSAT_Invitation_Email</name>
+        <label>Send CSAT Invitation Email</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value><elementReference>Formula_CustomerEmail</elementReference></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value><stringValue>How did we do? Rate your support experience for Case {!$Record.CaseNumber}</stringValue></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value><elementReference>Text_CSATEmailBody</elementReference></value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Check_Email_Present</name>
+        <label>Check Customer Email Present</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>No Email</defaultConnectorLabel>
+        <rules>
+            <name>Email_Present</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ContactEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>false</booleanValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SuppliedEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>false</booleanValue></rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_CSAT_Invitation_Email</targetReference>
+            </connector>
+            <label>Email Present</label>
+        </rules>
+    </decisions>
+    <description>Stretch requirement: Automatically sends a Customer Satisfaction (CSAT) survey invitation when a Case transitions to Closed.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formula_CustomerEmail</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!$Record.ContactEmail}, {!$Record.SuppliedEmail})</expression>
+    </formulas>
+    <interviewLabel>Case Closure CSAT Survey Invite {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case Closure CSAT Survey Invite</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Email_Present</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Closed</stringValue></value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Text_CSATEmailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear Customer,
+
+Your support case ({!$Record.CaseNumber} - {!$Record.Subject}) with Magadh FinCorp NBFC (Patna) has been marked Closed.
+
+We value your feedback! Please reply with a rating from 1 (Poor) to 5 (Excellent) or submit your feedback via our Customer Portal CSAT Survey referencing Case {!$Record.CaseNumber}.
+
+Thank you for banking with Magadh FinCorp NBFC Ltd.</text>
+    </textTemplates>
+</Flow>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EMI_Payment_Issue</fullName>
+    <active>true</active>
+    <businessProcess>EMI_Repayment_Dispute_Process</businessProcess>
+    <description>EMI NACH auto-debit failure, double deduction, penalty waiver, and foreclosure requests.</description>
+    <label>EMI &amp; Payment Issue</label>
+</RecordType>

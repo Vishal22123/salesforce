@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magadh FinCorp NBFC (Patna) - Customer Support Portal</title>
+  <style>
+    :root {
+      --primary: #0f3d6e;
+      --accent: #d97706;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 2rem 1rem; }
+    .container { max-width: 680px; margin: 0 auto; background: var(--card); border-radius: 12px; box-shadow: 0 10px 25px rgba(15,61,110,0.08); overflow: hidden; }
+    .header { background: linear-gradient(135deg, var(--primary), #1e5aa8); color: #fff; padding: 1.75rem 2rem; }
+    .header h1 { margin: 0 0 0.35rem; font-size: 1.45rem; }
+    .header p { margin: 0; opacity: 0.9; font-size: 0.92rem; }
+    .badge { display: inline-block; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.6rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    form { padding: 2rem; display: grid; gap: 1rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 0.65rem 0.8rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,61,110,0.12); }
+    textarea { min-height: 110px; resize: vertical; }
+    .notice { background: #fffbeb; border-left: 4px solid var(--accent); padding: 0.75rem 1rem; font-size: 0.82rem; color: #78350f; border-radius: 4px; }
+    button { background: var(--primary); color: #fff; border: none; padding: 0.85rem 1.4rem; border-radius: 8px; font-size: 0.98rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #0c2f54; }
+    .footer { text-align: center; padding: 1rem 2rem 1.5rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">Patna Regional Support Desk</span>
+      <h1>Magadh FinCorp NBFC Ltd. — Raise a Service Request</h1>
+      <p>Head Office: Boring Road Crossing, Patna 800001 | Toll-Free: 1800-120-7286</p>
+    </div>
+
+    <!--
+      INSTRUCTIONS BEFORE USING IN YOUR DEVELOPER ORG:
+      1. Setup -> Web-to-Case -> Enable Web-to-Case & copy your 15/18-char Organization ID into `orgid`.
+      2. Setup -> Web-to-Case HTML Generator -> Generate fields for custom fields (`Loan_Account_Number__c`,
+         `Loan_Product_Type__c`, `Branch_Location__c`) and replace the `00N...` IDs below with your org's Field IDs.
+      3. Update `retURL` to your thank-you page URL.
+    -->
+    <form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST">
+      <input type="hidden" name="orgid" value="00D000000000000" />
+      <input type="hidden" name="retURL" value="https://magadhfincorp.example.com/support-thank-you" />
+      <input type="hidden" name="origin" value="Web" />
+      <!-- Uncomment for testing Web-to-Case debug logs -->
+      <!-- <input type="hidden" name="debug" value="1" /> -->
+      <!-- <input type="hidden" name="debugEmail" value="admin@magadhfincorp.example.com" /> -->
+
+      <div class="row">
+        <div>
+          <label for="name">Full Name *</label>
+          <input id="name" maxlength="80" name="name" type="text" required placeholder="e.g., Rajesh Kumar Sinha" />
+        </div>
+        <div>
+          <label for="email">Email Address *</label>
+          <input id="email" maxlength="80" name="email" type="email" required placeholder="rajesh.sinha@example.com" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="phone">Mobile Number *</label>
+          <input id="phone" maxlength="40" name="phone" type="tel" required placeholder="+91 98350 XXXXX" />
+        </div>
+        <div>
+          <!-- Replace 00NXXXXXXXXXXXX1 with your org's Loan_Account_Number__c field ID -->
+          <label for="00NXXXXXXXXXXXX1">Loan Account Number</label>
+          <input id="00NXXXXXXXXXXXX1" maxlength="30" name="00NXXXXXXXXXXXX1" type="text" placeholder="e.g., PAT-GL-2026-00142" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <!-- Replace 00NXXXXXXXXXXXX2 with your org's Loan_Product_Type__c field ID -->
+          <label for="00NXXXXXXXXXXXX2">Loan Product</label>
+          <select id="00NXXXXXXXXXXXX2" name="00NXXXXXXXXXXXX2">
+            <option value="">-- Select Loan Product --</option>
+            <option value="Gold Loan">Gold Loan</option>
+            <option value="Personal Loan">Personal Loan</option>
+            <option value="MSME Business Loan">MSME Business Loan</option>
+            <option value="Two-Wheeler Loan">Two-Wheeler Loan</option>
+            <option value="Microfinance">Microfinance</option>
+          </select>
+        </div>
+        <div>
+          <!-- Replace 00NXXXXXXXXXXXX3 with your org's Branch_Location__c field ID -->
+          <label for="00NXXXXXXXXXXXX3">Preferred Branch</label>
+          <select id="00NXXXXXXXXXXXX3" name="00NXXXXXXXXXXXX3">
+            <option value="Patna - Boring Road">Patna - Boring Road</option>
+            <option value="Patna - Kankarbagh">Patna - Kankarbagh</option>
+            <option value="Patna - Bailey Road">Patna - Bailey Road</option>
+            <option value="Gaya">Gaya</option>
+            <option value="Muzaffarpur">Muzaffarpur</option>
+            <option value="Bhagalpur">Bhagalpur</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="type">Issue Category *</label>
+          <select id="type" name="type" required>
+            <option value="Loan Disbursement">Loan Disbursement</option>
+            <option value="EMI &amp; NACH">EMI &amp; NACH Repayment</option>
+            <option value="KYC &amp; Compliance">KYC &amp; Compliance</option>
+            <option value="NOC &amp; Closure">NOC &amp; Loan Closure</option>
+            <option value="Other">General Inquiry</option>
+          </select>
+        </div>
+        <div>
+          <label for="priority">Urgency</label>
+          <select id="priority" name="priority">
+            <option value="Medium">Standard (Medium)</option>
+            <option value="High">Urgent (High)</option>
+            <option value="Low">General (Low)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="subject">Subject *</label>
+        <input id="subject" maxlength="80" name="subject" type="text" required placeholder="Brief summary of your request" />
+      </div>
+
+      <div>
+        <label for="description">Detailed Description *</label>
+        <textarea id="description" name="description" required placeholder="Include transaction date, UTR/NACH reference, or KYC document details..."></textarea>
+      </div>
+
+      <div class="notice">
+        <strong>SLA Commitment:</strong> High-priority &amp; regulatory cases receive a first response within 30 minutes. Standard web inquiries are acknowledged immediately via email and routed to the Patna specialist queue.
+      </div>
+
+      <button type="submit">Submit Support Request</button>
+    </form>
+
+    <div class="footer">
+      Magadh FinCorp NBFC Ltd. | Registered with RBI | Automated by Salesforce Service Cloud
+    </div>
+  </div>
+</body>
+</html>
